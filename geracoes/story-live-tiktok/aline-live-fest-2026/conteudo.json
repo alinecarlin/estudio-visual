@@ -1,0 +1,178 @@
+{
+  "nome": "Aline no LIVE Fest",
+  "marca": {
+    "selo": "LIVE",
+    "nome": "Fest",
+    "ano": "2026"
+  },
+  "apresentacao": {
+    "titulo": {
+      "linha": "Aline no",
+      "destaque": "LIVE",
+      "complemento": "Fest"
+    },
+    "categoria": "Liga dos Talentos · Música",
+    "mensagem": {
+      "texto": "A Liga dos Talentos é uma competição entre criadores do TikTok em lives.",
+      "destaque": "Vou participar na categoria Música!"
+    },
+    "imagem": {
+      "arquivo": "aline-hero.png",
+      "alternativo": "Avatar da Aline tocando violão ao microfone",
+      "largura": 1800,
+      "altura": 2000
+    },
+    "agenda": {
+      "titulo": "Agenda",
+      "itens": [
+        {
+          "rotulo": "1ª fase",
+          "valor": "9 a 12 de dezembro"
+        },
+        {
+          "rotulo": "Batalhas oficiais",
+          "valor": "22h",
+          "descricao": "Criadores se enfrentam ao vivo. Quem soma mais pontos vence a batalha."
+        },
+        {
+          "rotulo": "2ª fase · se classificar",
+          "valor": "12 a 15 de dezembro"
+        }
+      ]
+    },
+    "rodape": {
+      "texto": "Se puder, vem me ouvir cantar.",
+      "destaque": "Vai ser bom te ver na live."
+    }
+  },
+  "apoio": {
+    "titulo": {
+      "linha": "Como me ajudar no",
+      "destaque": "LIVE",
+      "complemento": "Fest"
+    },
+    "mensagem": {
+      "texto": "Se você gosta de me ouvir cantar, passa na live quando puder.",
+      "destaque": "Vou adorar te ver por lá.",
+      "quebra": true
+    },
+    "acoes": [
+      {
+        "texto": [
+          "Entrar na live"
+        ],
+        "icone": "play"
+      },
+      {
+        "texto": [
+          "Curtir, comentar",
+          "e compartilhar"
+        ],
+        "icone": "chat"
+      },
+      {
+        "texto": [
+          "Votar"
+        ],
+        "icone": "vote"
+      }
+    ],
+    "nota": {
+      "texto": "Se quiser mandar um presente,",
+      "destaque": "os presentes FEST valem pontos em dobro."
+    },
+    "grupos": [
+      {
+        "tipo": "fest",
+        "titulo": "Presentes FEST",
+        "itens": [
+          {
+            "imagem": "gift-live-fest-26.png",
+            "nome": [
+              "LIVE",
+              "FEST 26"
+            ],
+            "moedas": 1
+          },
+          {
+            "imagem": "gift-explorador-fest.png",
+            "nome": [
+              "Explorador",
+              "do FEST"
+            ],
+            "moedas": 99
+          },
+          {
+            "imagem": "gift-energia-fest.png",
+            "nome": [
+              "Energia",
+              "do FEST"
+            ],
+            "moedas": 299
+          },
+          {
+            "imagem": "gift-hora-do-show-fest.png",
+            "nome": [
+              "Hora do Show",
+              "do FEST!"
+            ],
+            "moedas": 2999
+          },
+          {
+            "imagem": "gift-mundo-do-fest.png",
+            "nome": [
+              "Mundo",
+              "do FEST"
+            ],
+            "moedas": 9999
+          }
+        ]
+      },
+      {
+        "tipo": "vault",
+        "titulo": "Presentes do Cofre",
+        "itens": [
+          {
+            "imagem": "gift-tridente-da-vida.png",
+            "nome": [
+              "Tridente da Vida"
+            ],
+            "moedas": 14999,
+            "ingles": "Trident of Life",
+            "desbloqueio": {
+              "tipo": "inicial",
+              "pontos": 300000
+            }
+          },
+          {
+            "imagem": "gift-chamado-da-mae.png",
+            "nome": [
+              "Chamado da Mãe"
+            ],
+            "moedas": 25999,
+            "ingles": "Mother’s Call",
+            "desbloqueio": {
+              "tipo": "cumulativo",
+              "pontos": 500000
+            }
+          },
+          {
+            "imagem": "gift-herdeiro-do-mar.png",
+            "nome": [
+              "Herdeiro do Mar"
+            ],
+            "moedas": 42999,
+            "ingles": "Scion of the Sea",
+            "desbloqueio": {
+              "tipo": "cumulativo",
+              "pontos": 2000000
+            }
+          }
+        ]
+      }
+    ],
+    "rodape": {
+      "destaque": "Obrigada por ouvir e torcer por mim."
+    }
+  }
+}

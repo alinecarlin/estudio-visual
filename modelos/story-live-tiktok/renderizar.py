@@ -1,0 +1,216 @@
+"""Render the two TikTok LIVE story pages from one campaign JSON."""
+
+from html import escape
+from os.path import relpath
+from pathlib import Path
+from runpy import run_path
+from urllib.parse import quote
+
+MODELO = Path(__file__).resolve().parent
+ROOT = MODELO.parents[1]
+ASSETS = ROOT / "assets"
+CANVAS = (1080, 1920)
+COMPONENTES = run_path(str(MODELO / "componentes.py"))
+icon = run_path(str(ASSETS / "icones.py"))["icon"]
+AMBIENCE = COMPONENTES["AMBIENCE"]
+VIDRO = run_path(str(ASSETS / "liquid-glass/optica.py"))
+MARCADOR = VIDRO["MARCADOR_VIDRO"]
+finalizar = VIDRO["finalizar_vidro"]
+
+
+def url(destino, arquivo):
+    return quote(relpath(arquivo, destino).replace("\\", "/"), safe="/")
+
+
+def asset(destino, arquivo):
+    path = (ASSETS / arquivo).resolve()
+    if not path.is_relative_to(ASSETS) or not path.is_file():
+        raise ValueError(f"Recurso inválido em assets/: {arquivo}")
+    return url(destino, path)
+
+
+def mensagem(dados, tag="strong"):
+    texto = escape(dados.get("texto", ""))
+    destaque = dados.get("destaque")
+    if destaque:
+        separador = ("<br>" if dados.get("quebra") else " ") if texto else ""
+        texto += f"{separador}<{tag}>{escape(destaque)}</{tag}>"
+    return texto
+
+
+def footer(dados):
+    return f'<footer class="end"><p class="thanks">{mensagem(dados, "em")}</p></footer>'
+
+
+def linhas(valores):
+    return "<br>".join(escape(valor) for valor in valores)
+
+
+def marca(dados):
+    ano = dados.get("ano")
+    ano_html = f' <span class="year">{escape(ano)}</span>' if ano else ""
+    return (
+        '<header class="brand" translate="no">'
+        f'<span class="live">{escape(dados["selo"])}</span>'
+        f'<span class="fest">{escape(dados["nome"])}{ano_html}</span></header>'
+    )
+
+
+def titulo(dados):
+    complemento = dados.get("complemento")
+    extra = f' <span class="fest-accent">{escape(complemento)}</span>' if complemento else ""
+    return (
+        f'<h1 class="title">{escape(dados["linha"])} <span class="second" translate="no">'
+        f'<em class="accent">{escape(dados["destaque"])}</em>{extra}</span></h1>'
+    )
+
+
+def card(tema, identificador, classe, heading, corpo):
+    if tema == "liquid-glass":
+        classe = f"glass-card {classe}"
+        espessura = 60 if identificador == "agenda" else 70
+        atributos = (
+            f' data-optics="glass-{identificador}" data-glass-thickness="{espessura}"'
+            f' style="--glass-refraction:url(#glass-{identificador})"'
+        )
+    else:
+        atributos = ""
+    return f'<section class="{classe}"{atributos}><h2 class="panel-title">{heading}</h2>{corpo}</section>'
+
+
+def evento(dados):
+    descricao = dados.get("descricao")
+    classe = "event feature" if descricao else "event"
+    detalhe = f"<small>{escape(descricao)}</small>" if descricao else ""
+    return (
+        f'<li class="{classe}"><span class="label">{escape(dados["rotulo"])}</span>'
+        f'<strong>{escape(dados["valor"])}</strong>{detalhe}</li>'
+    )
+
+
+def imagem_hero(dados, destino):
+    return (
+        f'<img class="hero" src="{asset(destino, dados["arquivo"])}" width="{int(dados["largura"])}"'
+        f' height="{int(dados["altura"])}" alt="{escape(dados["alternativo"])}">'
+    )
+
+
+def apresentacao(dados, tema, destino):
+    categoria = dados.get("categoria")
+    categoria_html = f'<p class="league">{escape(categoria)}</p>' if categoria else ""
+    hero = dados.get("imagem")
+    agenda = dados["agenda"]
+    eventos = '<ol class="events">' + "".join(evento(item) for item in agenda["itens"]) + "</ol>"
+    agenda_html = card(tema, "agenda", "agenda", icon("calendar") + escape(agenda["titulo"]), eventos)
+    scene = "scene" if hero else "scene without-hero"
+    return (
+        titulo(dados["titulo"])
+        + categoria_html
+        + f'<p class="lead">{mensagem(dados["mensagem"])}</p>'
+        + f'<div class="{scene}">'
+        + (imagem_hero(hero, destino) if hero else "")
+        + agenda_html + "</div>"
+        + footer(dados["rodape"])
+    )
+
+
+def presente(dados, destino, moeda):
+    coins = int(dados["moedas"])
+    valor = f"{coins:,}".replace(",", ".")
+    unidade = "moeda" if coins == 1 else "moedas"
+    ingles = dados.get("ingles")
+    traducao = f'<em class="gift-translation" lang="en" translate="no">{escape(ingles)}</em>' if ingles else ""
+    detalhe = ""
+    if desbloqueio := dados.get("desbloqueio"):
+        pontos = f'{int(desbloqueio["pontos"]):,}'.replace(",", ".")
+        detalhe = (
+            f'<span class="gift-unlock">{icon("lock")}'
+            f'<span>Desbloqueio {escape(desbloqueio["tipo"])}<br><strong>{pontos}</strong> pontos de recarga</span></span>'
+        )
+    return (
+        f'<figure class="gift"><img class="gift-art" src="{asset(destino, dados["imagem"])}" width="1800" height="1800" alt="">'
+        f'<figcaption><span class="gift-name">{linhas(dados["nome"])}</span>{traducao}'
+        f'<span class="gift-price"><img src="{moeda}" width="126" height="128" alt="">'
+        f'<span>{valor} <small>{unidade}</small></span></span>{detalhe}</figcaption></figure>'
+    )
+
+
+def apoio(dados, tema, destino):
+    acoes = "".join(
+        f'<li class="action">{icon(item["icone"])}<span>{linhas(item["texto"])}</span></li>'
+        for item in dados["acoes"]
+    )
+    nota = dados.get("nota")
+    grupos = []
+    for indice, grupo in enumerate(dados.get("grupos", []), 1):
+        itens = grupo["itens"]
+        if not itens:
+            continue
+        moeda = asset(destino, "coin.png")
+        ilustra = "".join(presente(item, destino, moeda) for item in itens)
+        grade = f'<div class="gift-grid" style="--columns:{len(itens)}">{ilustra}</div>'
+        classes = "gift-panel vault" if grupo.get("tipo") == "vault" else "gift-panel"
+        grupos.append(card(tema, f"presentes-{indice}", classes, escape(grupo["titulo"]), grade))
+    return (
+        titulo(dados["titulo"])
+        + f'<p class="lead">{mensagem(dados["mensagem"])}</p>'
+        + f'<ul class="actions">{acoes}</ul>'
+        + (f'<p class="gift-note">{mensagem(nota)}</p>' if nota else "")
+        + "".join(grupos)
+        + footer(dados["rodape"])
+    )
+
+
+def renderizar(conteudo, tema, destino):
+    styles = [ASSETS / "fonts/fontes.css", MODELO / "base.css", MODELO / tema / "style.css"]
+    if tema == "liquid-glass":
+        styles.insert(0, ASSETS / "liquid-glass/glass-card.css")
+    css = "\n".join(f'<link rel="stylesheet" href="{url(destino, style)}">' for style in styles)
+    ambiente = AMBIENCE
+    if tema == "default":
+        ambiente = ambiente[:ambiente.index('\n<g class="light-traces"')] + "</svg>"
+    documents = {}
+    paginas = (apresentacao(conteudo["apresentacao"], tema, destino), apoio(conteudo["apoio"], tema, destino))
+    for numero, corpo in enumerate(paginas, 1):
+        extra = " without-gifts" if numero == 2 and not conteudo["apoio"].get("grupos") else ""
+        documents[f"story{numero}.html"] = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width={CANVAS[0]}">
+<meta name="theme-color" content="#150c28">
+<title>{escape(conteudo["nome"])} — {numero}</title>
+{css}
+</head>
+<body>
+<main class="story s{numero}{extra}" data-preview>
+{ambiente}
+{MARCADOR if tema == "liquid-glass" else ""}
+<div class="safe">{marca(conteudo["marca"])}{corpo}</div>
+</main>
+</body>
+</html>
+"""
+    return documents
+
+
+def validar(pagina):
+    cortes = pagina.locator(".safe").evaluate("""safe => {
+        const limite = safe.getBoundingClientRect();
+        const texto = document.createTreeWalker(safe, NodeFilter.SHOW_TEXT);
+        const cortes = [];
+        while (texto.nextNode()) {
+            const node = texto.currentNode;
+            if (!node.textContent.trim() || node.parentElement.closest('svg')) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            if ([...range.getClientRects()].some(rect =>
+                rect.width && (rect.left < limite.left - 2 || rect.right > limite.right + 2
+                    || rect.top < limite.top - 2 || rect.bottom > limite.bottom + 2))) {
+                cortes.push(node.textContent.trim());
+            }
+        }
+        return [...new Set(cortes)];
+    }""")
+    if cortes:
+        raise ValueError("Texto fora da área segura: " + " / ".join(cortes[:3]))

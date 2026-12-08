@@ -1,0 +1,73 @@
+{
+  "nome": "Live no TikTok",
+  "marca": {
+    "selo": "LIVE",
+    "nome": "TikTok"
+  },
+  "apresentacao": {
+    "titulo": {
+      "linha": "Vem pra minha",
+      "destaque": "LIVE",
+      "complemento": "no TikTok"
+    },
+    "categoria": "Música ao vivo",
+    "mensagem": {
+      "texto": "Vou cantar e conversar com vocês ao vivo.",
+      "destaque": "Vem fazer companhia!"
+    },
+    "agenda": {
+      "titulo": "Quando assistir",
+      "itens": [
+        {
+          "rotulo": "Data",
+          "valor": "Dia da sua live"
+        },
+        {
+          "rotulo": "Horário",
+          "valor": "Hora da sua live",
+          "descricao": "A live acontece no meu perfil do TikTok."
+        }
+      ]
+    },
+    "rodape": {
+      "destaque": "Te vejo por lá!"
+    }
+  },
+  "apoio": {
+    "titulo": {
+      "linha": "Como acompanhar a",
+      "destaque": "LIVE"
+    },
+    "mensagem": {
+      "texto": "Se puder, entra pra ouvir música comigo.",
+      "destaque": "Vou adorar te ver por lá.",
+      "quebra": true
+    },
+    "acoes": [
+      {
+        "icone": "play",
+        "texto": [
+          "Entrar na live"
+        ]
+      },
+      {
+        "icone": "chat",
+        "texto": [
+          "Comentar no chat"
+        ]
+      },
+      {
+        "icone": "vote",
+        "texto": [
+          "Curtir a live"
+        ]
+      }
+    ],
+    "nota": {
+      "texto": "Convide alguém que também vai gostar da live."
+    },
+    "rodape": {
+      "destaque": "Obrigada pela companhia!"
+    }
+  }
+}

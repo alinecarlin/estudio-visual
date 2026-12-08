@@ -1,0 +1,44 @@
+.story {
+  background:
+    linear-gradient(#120c2361 0%, #120c2348 26%, transparent 36%),
+    var(--light-field), var(--stage-field);
+}
+
+.s1 {
+  --light-angle: 124deg;
+  --light-field: linear-gradient(var(--light-angle),
+    transparent 716px, #efcfaa19 764px, #bfeaf242 813px,
+    #a2d8f267 830px, #c3edff89 833px,
+    #508bd67a 839px, #4363bc60 901px, transparent 1040px);
+  --stage-field:
+    radial-gradient(ellipse at 51% 11%, #51336c, transparent 49%),
+    radial-gradient(ellipse at 72% 61%, #94395072, transparent 44%),
+    linear-gradient(166deg, #100b21, #211233 52%, #120b23 93%);
+}
+
+.s2 {
+  --light-angle: 148deg;
+  --light-field:
+    linear-gradient(var(--light-angle),
+      transparent 980px, #bdabc830 1028px, #b8e8f24d 1057px,
+      #b9e6fe85 1067px, #e0f5ffa0 1070px,
+      #628fc88e 1076px, #4160ad67 1146px, transparent 1230px),
+    linear-gradient(var(--light-angle),
+      transparent 1274px, #efe0a62f 1310px, #b5e6ed53 1351px,
+      #a7dcef81 1368px, #d1f0ff9e 1371px,
+      #5189d890 1379px, #3e61b17a 1463px, transparent 1572px);
+  --stage-field:
+    radial-gradient(ellipse at 56% 12%, #523876, transparent 52%),
+    radial-gradient(ellipse at 7% 55%, #71355866, transparent 47%),
+    radial-gradient(ellipse at 83% 78%, #334b9473, transparent 44%),
+    linear-gradient(166deg, #100b21, #211233 52%, #120b23 93%);
+}
+
+.hero {
+  right: -22px;
+  width: 616px;
+}
+
+@media print {
+  .story { print-color-adjust: exact; }
+}

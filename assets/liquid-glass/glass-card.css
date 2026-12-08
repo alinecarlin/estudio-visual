@@ -1,0 +1,39 @@
+/* The optical filter processes the backdrop. The panel content remains sharp. */
+.glass-card {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: var(--glass-radius, 30px);
+  background:
+    radial-gradient(ellipse at 7% 0%, rgb(250 254 255 / 8%), transparent 53%),
+    radial-gradient(ellipse at 100% 100%, rgb(206 235 255 / 5%), transparent 48%),
+    rgb(255 253 255 / 2%);
+  -webkit-backdrop-filter: blur(3.4px);
+  backdrop-filter: blur(3.4px);
+  backdrop-filter: var(--glass-refraction, blur(3.4px));
+  box-shadow:
+    inset 1px 1px 4px rgb(248 252 255 / 12%),
+    inset -1px -2px 6px rgb(9 7 22 / 16%),
+    0 10px 20px -15px rgb(8 6 17 / 40%);
+}
+
+.glass-optics {
+  position: absolute;
+  pointer-events: none;
+}
+
+.glass-card.agenda { --glass-radius: 32px; }
+
+.glass-card::after {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 4% 2%, rgb(255 253 243 / 67%), transparent 49%),
+    radial-gradient(ellipse at 98% 94%, rgb(214 243 255 / 55%), transparent 53%),
+    linear-gradient(155deg, rgb(234 247 255 / 29%), rgb(234 247 255 / 15%) 56%, rgb(234 247 255 / 26%));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  content: "";
+}

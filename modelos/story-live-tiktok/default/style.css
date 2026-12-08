@@ -1,0 +1,32 @@
+.story {
+  background:
+    radial-gradient(ellipse at 51% 11%, #51336c 0%, transparent 49%),
+    radial-gradient(ellipse at 72% 61%, var(--stage-light), transparent 44%),
+    linear-gradient(166deg, #100b21, #211233 52%, #120b23 93%);
+}
+
+.s1 { --stage-light: #94395072; }
+.s2 {
+  --stage-light: #334b9473;
+  background:
+    radial-gradient(ellipse at 56% 12%, #523876 0%, transparent 52%),
+    radial-gradient(ellipse at 7% 55%, #71355866, transparent 47%),
+    radial-gradient(ellipse at 83% 78%, var(--stage-light), transparent 44%),
+    linear-gradient(166deg, #100b21, #211233 52%, #120b23 93%);
+}
+
+.agenda {
+  position: relative;
+  border: 1px solid #e8bde66b;
+  border-radius: 22px;
+  background: linear-gradient(144deg, #3f2554, #251436 76%);
+}
+.gift-panel {
+  border: 1px solid #e9baf064;
+  border-radius: 19px;
+  background: linear-gradient(155deg, #432552, #2a183e);
+}
+.gift-panel.vault {
+  border-color: #b0dfff72;
+  background: linear-gradient(158deg, #323255, #1e2242 74%);
+}
