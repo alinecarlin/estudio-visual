@@ -74,6 +74,12 @@ ul, ol {
   line-height: 1.1;
 }
 
+.brand-logo img {
+  display: block;
+  width: 258px;
+  height: auto;
+}
+
 .brand .live {
   padding: 3px 9px 5px;
   border-radius: 999px;
@@ -114,6 +120,15 @@ ul, ol {
 
 .title .fest-accent {
   background-image: linear-gradient(103deg, #b9e8ff 10%, #bed5ff 39%, #f4b0da 97%);
+}
+
+.title-year {
+  display: inline-block;
+  margin-left: .16em;
+  color: var(--pink);
+  font-size: .39em;
+  letter-spacing: 0;
+  vertical-align: baseline;
 }
 
 .title::after {
@@ -309,6 +324,19 @@ ul, ol {
 }
 
 .gift-note strong { color: var(--gold); }
+
+.gift-equivalence {
+  display: table;
+  margin: 9px auto 0;
+  padding: 3px 16px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 37px;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+}
 
 .gift-panel {
   padding: 18px 12px 17px;

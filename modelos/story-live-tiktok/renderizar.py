@@ -46,7 +46,13 @@ def linhas(valores):
     return "<br>".join(escape(valor) for valor in valores)
 
 
-def marca(dados):
+def marca(dados, destino):
+    if logo := dados.get("logo"):
+        return (
+            '<header class="brand brand-logo" translate="no">'
+            f'<img src="{asset(destino, logo["arquivo"])}" width="{int(logo["largura"])}" '
+            f'height="{int(logo["altura"])}" alt="{escape(logo["alternativo"])}"></header>'
+        )
     ano = dados.get("ano")
     ano_html = f' <span class="year">{escape(ano)}</span>' if ano else ""
     return (
@@ -59,6 +65,8 @@ def marca(dados):
 def titulo(dados):
     complemento = dados.get("complemento")
     extra = f' <span class="fest-accent">{escape(complemento)}</span>' if complemento else ""
+    if ano := dados.get("ano"):
+        extra += f' <span class="title-year">{escape(ano)}</span>'
     return (
         f'<h1 class="title">{escape(dados["linha"])} <span class="second" translate="no">'
         f'<em class="accent">{escape(dados["destaque"])}</em>{extra}</span></h1>'
@@ -80,7 +88,7 @@ def card(tema, identificador, classe, heading, corpo):
 
 def evento(dados):
     descricao = dados.get("descricao")
-    classe = "event feature" if descricao else "event"
+    classe = "event feature" if dados.get("destaque", bool(descricao)) else "event"
     detalhe = f"<small>{escape(descricao)}</small>" if descricao else ""
     return (
         f'<li class="{classe}"><span class="label">{escape(dados["rotulo"])}</span>'
@@ -127,8 +135,16 @@ def presente(dados, destino, moeda):
             f'<span class="gift-unlock">{icon("lock")}'
             f'<span>Desbloqueio {escape(desbloqueio["tipo"])}<br><strong>{pontos}</strong> pontos de recarga</span></span>'
         )
+    largura = int(dados.get("largura", 1800))
+    altura = int(dados.get("altura", 1800))
+    recorte = dados.get("recorte")
+    formato = ""
+    if recorte:
+        margens = " ".join(f"{int(valor)}px" for valor in recorte)
+        formato = f' style="object-view-box: inset({margens})"'
     return (
-        f'<figure class="gift"><img class="gift-art" src="{asset(destino, dados["imagem"])}" width="1800" height="1800" alt="">'
+        f'<figure class="gift"><img class="gift-art" src="{asset(destino, dados["imagem"])}" '
+        f'width="{largura}" height="{altura}" alt=""{formato}>'
         f'<figcaption><span class="gift-name">{linhas(dados["nome"])}</span>{traducao}'
         f'<span class="gift-price"><img src="{moeda}" width="126" height="128" alt="">'
         f'<span>{valor} <small>{unidade}</small></span></span>{detalhe}</figcaption></figure>'
@@ -141,6 +157,11 @@ def apoio(dados, tema, destino):
         for item in dados["acoes"]
     )
     nota = dados.get("nota")
+    nota_html = ""
+    if nota:
+        equivalencia = nota.get("equivalencia")
+        pontos = f'<span class="gift-equivalence">{escape(equivalencia)}</span>' if equivalencia else ""
+        nota_html = f'<p class="gift-note">{mensagem(nota)}{pontos}</p>'
     grupos = []
     for indice, grupo in enumerate(dados.get("grupos", []), 1):
         itens = grupo["itens"]
@@ -155,7 +176,7 @@ def apoio(dados, tema, destino):
         titulo(dados["titulo"])
         + f'<p class="lead">{mensagem(dados["mensagem"])}</p>'
         + f'<ul class="actions">{acoes}</ul>'
-        + (f'<p class="gift-note">{mensagem(nota)}</p>' if nota else "")
+        + nota_html
         + "".join(grupos)
         + footer(dados["rodape"])
     )
@@ -186,7 +207,7 @@ def renderizar(conteudo, tema, destino):
 <main class="story s{numero}{extra}" data-preview>
 {ambiente}
 {MARCADOR if tema == "liquid-glass" else ""}
-<div class="safe">{marca(conteudo["marca"])}{corpo}</div>
+<div class="safe">{marca(conteudo["marca"], destino)}{corpo}</div>
 </main>
 </body>
 </html>

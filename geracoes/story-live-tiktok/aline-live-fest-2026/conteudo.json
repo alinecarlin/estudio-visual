@@ -1,20 +1,23 @@
 {
-  "nome": "Aline no LIVE Fest",
+  "nome": "Aline no LIVE FEST 2026",
   "marca": {
-    "selo": "LIVE",
-    "nome": "Fest",
-    "ano": "2026"
+    "logo": {
+      "arquivo": "tiktok-live-logo.png",
+      "alternativo": "TikTok LIVE",
+      "largura": 1330,
+      "altura": 232
+    }
   },
   "apresentacao": {
     "titulo": {
       "linha": "Aline no",
       "destaque": "LIVE",
-      "complemento": "Fest"
+      "complemento": "FEST",
+      "ano": "2026"
     },
     "categoria": "Liga dos Talentos · Música",
     "mensagem": {
-      "texto": "A Liga dos Talentos é uma competição entre criadores do TikTok em lives.",
-      "destaque": "Vou participar na categoria Música!"
+      "destaque": "Vou competir cantando!"
     },
     "imagem": {
       "arquivo": "aline-hero.png",
@@ -27,22 +30,26 @@
       "itens": [
         {
           "rotulo": "1ª fase",
-          "valor": "9 a 12 de dezembro"
+          "valor": "9 a 12 de dezembro",
+          "descricao": "Os 150 melhores avançam.",
+          "destaque": false
+        },
+        {
+          "rotulo": "2ª fase",
+          "valor": "13 a 15 de dezembro",
+          "descricao": "Os 20 melhores vão à final global.",
+          "destaque": false
         },
         {
           "rotulo": "Batalhas oficiais",
           "valor": "22h",
-          "descricao": "Criadores se enfrentam ao vivo. Quem soma mais pontos vence a batalha."
-        },
-        {
-          "rotulo": "2ª fase · se classificar",
-          "valor": "12 a 15 de dezembro"
+          "descricao": "Disputas ao vivo todos os dias. A meta é somar o máximo de pontos."
         }
       ]
     },
     "rodape": {
-      "texto": "Se puder, vem me ouvir cantar.",
-      "destaque": "Vai ser bom te ver na live."
+      "texto": "Entra na live e torce comigo.",
+      "destaque": "Vamos chegar o mais longe possível!"
     }
   },
   "apoio": {
@@ -52,34 +59,34 @@
       "complemento": "Fest"
     },
     "mensagem": {
-      "texto": "Se você gosta de me ouvir cantar, passa na live quando puder.",
-      "destaque": "Vou adorar te ver por lá.",
-      "quebra": true
+      "texto": "Vem pra live e torce comigo!"
     },
     "acoes": [
       {
         "texto": [
-          "Entrar na live"
+          "Entre na live"
         ],
         "icone": "play"
       },
       {
         "texto": [
-          "Curtir, comentar",
-          "e compartilhar"
+          "Curta, comente",
+          "e compartilhe"
         ],
         "icone": "chat"
       },
       {
         "texto": [
-          "Votar"
+          "Vote"
         ],
         "icone": "vote"
       }
     ],
     "nota": {
-      "texto": "Se quiser mandar um presente,",
-      "destaque": "os presentes FEST valem pontos em dobro."
+      "texto": "Nosso foco são os presentes exclusivos do FEST.",
+      "destaque": "Eles valem o dobro de pontos.",
+      "quebra": true,
+      "equivalencia": "1 moeda = 2 pontos"
     },
     "grupos": [
       {
@@ -92,7 +99,15 @@
               "LIVE",
               "FEST 26"
             ],
-            "moedas": 1
+            "moedas": 1,
+            "recorte": [
+              96,
+              203,
+              87,
+              185
+            ],
+            "largura": 1328,
+            "altura": 1184
           },
           {
             "imagem": "gift-explorador-fest.png",
@@ -100,7 +115,15 @@
               "Explorador",
               "do FEST"
             ],
-            "moedas": 99
+            "moedas": 99,
+            "recorte": [
+              16,
+              317,
+              50,
+              300
+            ],
+            "largura": 1774,
+            "altura": 887
           },
           {
             "imagem": "gift-energia-fest.png",
@@ -108,7 +131,15 @@
               "Energia",
               "do FEST"
             ],
-            "moedas": 299
+            "moedas": 299,
+            "recorte": [
+              81,
+              171,
+              118,
+              90
+            ],
+            "largura": 1351,
+            "altura": 1164
           },
           {
             "imagem": "gift-hora-do-show-fest.png",
@@ -116,7 +147,15 @@
               "Hora do Show",
               "do FEST!"
             ],
-            "moedas": 2999
+            "moedas": 2999,
+            "recorte": [
+              6,
+              89,
+              14,
+              117
+            ],
+            "largura": 1286,
+            "altura": 1223
           },
           {
             "imagem": "gift-mundo-do-fest.png",
@@ -124,7 +163,15 @@
               "Mundo",
               "do FEST"
             ],
-            "moedas": 9999
+            "moedas": 9999,
+            "recorte": [
+              33,
+              155,
+              25,
+              164
+            ],
+            "largura": 1445,
+            "altura": 1089
           }
         ]
       },
@@ -142,7 +189,15 @@
             "desbloqueio": {
               "tipo": "inicial",
               "pontos": 300000
-            }
+            },
+            "recorte": [
+              25,
+              192,
+              17,
+              164
+            ],
+            "largura": 1448,
+            "altura": 1086
           },
           {
             "imagem": "gift-chamado-da-mae.png",
@@ -154,7 +209,9 @@
             "desbloqueio": {
               "tipo": "cumulativo",
               "pontos": 500000
-            }
+            },
+            "largura": 1254,
+            "altura": 1254
           },
           {
             "imagem": "gift-herdeiro-do-mar.png",
@@ -166,13 +223,16 @@
             "desbloqueio": {
               "tipo": "cumulativo",
               "pontos": 2000000
-            }
+            },
+            "largura": 1327,
+            "altura": 1185
           }
         ]
       }
     ],
     "rodape": {
-      "destaque": "Obrigada por ouvir e torcer por mim."
+      "texto": "Obrigada por torcer por mim.",
+      "destaque": "Te espero na live pra gente curtir música boa!"
     }
   }
 }
