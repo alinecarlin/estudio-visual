@@ -111,10 +111,14 @@ def apresentacao(dados, tema, destino):
     eventos = '<ol class="events">' + "".join(evento(item) for item in agenda["itens"]) + "</ol>"
     agenda_html = card(tema, "agenda", "agenda", icon("calendar") + escape(agenda["titulo"]), eventos)
     scene = "scene" if hero else "scene without-hero"
+    intro = dados.get("mensagem", {})
+    lead = ""
+    if intro and tema not in intro.get("ocultar_em", ()):
+        lead = f'<p class="lead">{mensagem(intro)}</p>'
     return (
         titulo(dados["titulo"])
         + categoria_html
-        + f'<p class="lead">{mensagem(dados["mensagem"])}</p>'
+        + lead
         + f'<div class="{scene}">'
         + (imagem_hero(hero, destino) if hero else "")
         + agenda_html + "</div>"

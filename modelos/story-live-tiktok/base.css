@@ -174,11 +174,13 @@ ul, ol {
   padding-top: 90px;
 }
 
+.scene:has(> .hero) { min-height: 890px; }
+
 .hero {
   position: absolute;
-  top: -2px;
-  right: -24px;
-  width: 700px;
+  top: -27px;
+  right: -49px;
+  width: 840px;
   height: auto;
   filter: drop-shadow(0 18px 26px #12071472);
   /* The source has straight alpha edges at the right and bottom. */

@@ -17,7 +17,8 @@
     },
     "categoria": "Liga dos Talentos · Música",
     "mensagem": {
-      "destaque": "Vou competir cantando!"
+      "destaque": "Vou competir cantando!",
+      "ocultar_em": ["signature"]
     },
     "imagem": {
       "arquivo": "aline-hero.png",

@@ -94,7 +94,7 @@ body:has(.signature) { background: #000; }
 
 .signature .hero {
   z-index: -1;
-  inset: 0 auto auto 50%;
+  inset: -31px auto auto 50%;
   width: var(--width);
   height: 750px;
   transform: translateX(-50%);
@@ -105,7 +105,8 @@ body:has(.signature) { background: #000; }
   mask-composite: add;
 }
 
-.signature.with-hero .title { margin-top: 382px; }
+.signature.with-hero .brand { transform: translateY(-68px); }
+.signature.with-hero .title { margin-top: 351px; }
 .signature.s1:not(.with-hero) .safe { justify-content: center; }
 .signature.s1:not(.with-hero) .title .second { font-size: 125px; }
 .signature.s1:not(.with-hero) .title .fest-accent { white-space: nowrap; }
@@ -157,6 +158,8 @@ body:has(.signature) { background: #000; }
   padding: 0;
 }
 
+.signature.with-hero .scene { margin-block: 32px 30px; }
+
 .signature .agenda {
   width: min(100%, 840px);
   margin-inline: auto;
@@ -179,8 +182,8 @@ body:has(.signature) { background: #000; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
   align-items: baseline;
-  gap: 4px 16px;
-  padding-block: 12px;
+  gap: 8px 16px;
+  padding-block: 17px;
 }
 
 .signature .event:last-child { padding-bottom: 0; }
@@ -208,10 +211,10 @@ body:has(.signature) { background: #000; }
   grid-column: 1 / -1;
   margin: 0;
   color: var(--outline);
-  font-size: 26px;
-  line-height: 1.24;
-  text-align: center;
-  text-wrap: balance;
+  font-size: 27px;
+  line-height: 1.26;
+  text-align: left;
+  text-wrap: pretty;
 }
 
 .signature .event.feature small {

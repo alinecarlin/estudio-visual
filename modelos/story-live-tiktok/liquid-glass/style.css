@@ -34,11 +34,6 @@
     linear-gradient(166deg, #100b21, #211233 52%, #120b23 93%);
 }
 
-.hero {
-  right: -22px;
-  width: 616px;
-}
-
 @media print {
   .story { print-color-adjust: exact; }
 }

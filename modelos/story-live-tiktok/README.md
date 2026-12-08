@@ -2,7 +2,7 @@
 
 Este modelo gera dois stories em 1080 × 1920, com os temas `default`, `liquid-glass` e `signature`. Edite o conteudo.json da geração para mudar a campanha. O conteudo-exemplo.json é a base usada para criar novas gerações.
 
-- apresentacao define título, texto, agenda e rodapé. imagem e categoria são opcionais.
+- apresentacao define título, texto, agenda e rodapé. imagem e categoria são opcionais. A mensagem pode listar temas em `ocultar_em`.
 - apoio define título, convite, ações, grupos de presentes e rodapé. O mesmo modelo aceita lives sem presentes.
 - Arquivos de imagem devem estar em assets/ e os caminhos no JSON são relativos a essa pasta.
 
