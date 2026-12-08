@@ -190,16 +190,23 @@ def renderizar(conteudo, tema, destino):
     ambiente = AMBIENCE
     if tema == "default":
         ambiente = ambiente[:ambiente.index('\n<g class="light-traces"')] + "</svg>"
+    elif tema == "signature":
+        ambiente = ""
+    theme_color = "#000000" if tema == "signature" else "#150c28"
     documents = {}
     paginas = (apresentacao(conteudo["apresentacao"], tema, destino), apoio(conteudo["apoio"], tema, destino))
     for numero, corpo in enumerate(paginas, 1):
         extra = " without-gifts" if numero == 2 and not conteudo["apoio"].get("grupos") else ""
+        if tema == "signature":
+            extra += " signature"
+            if numero == 1 and conteudo["apresentacao"].get("imagem"):
+                extra += " with-hero"
         documents[f"story{numero}.html"] = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width={CANVAS[0]}">
-<meta name="theme-color" content="#150c28">
+<meta name="theme-color" content="{theme_color}">
 <title>{escape(conteudo["nome"])} — {numero}</title>
 {css}
 </head>

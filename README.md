@@ -9,13 +9,15 @@ modelos/ guarda formatos e temas reutilizáveis. geracoes/ guarda cada campanha 
     └── story-live-tiktok/
         ├── conteudo-exemplo.json
         ├── default/previews/
-        └── liquid-glass/previews/
+        ├── liquid-glass/previews/
+        └── signature/previews/
     geracoes/
     └── story-live-tiktok/
         └── aline-live-fest-2026/
             ├── conteudo.json
             ├── default/previews/
-            └── liquid-glass/previews/
+            ├── liquid-glass/previews/
+            └── signature/previews/
 
 ## Gerar
 
@@ -27,7 +29,7 @@ Na raiz do projeto:
     python gerar_previews.py story-live-tiktok aline-live-fest-2026
     python gerar_previews.py story-live-tiktok minha-live --novo
 
-O primeiro comando gera a demonstração dos dois temas. O segundo regenera a campanha da Aline. O terceiro cria uma campanha com o conteúdo de exemplo e gera seus HTMLs e PNGs. Ele recusa um nome já usado. Edite o conteudo.json dentro da nova campanha e rode o mesmo comando sem --novo. Acrescente --tema default ou --tema liquid-glass para exportar somente um tema.
+O primeiro comando gera a demonstração dos três temas. O segundo regenera a campanha da Aline. O terceiro cria uma campanha com o conteúdo de exemplo e gera seus HTMLs e PNGs. Ele recusa um nome já usado. Edite o conteudo.json dentro da nova campanha e rode o mesmo comando sem --novo. Acrescente `--tema default`, `--tema liquid-glass` ou `--tema signature` para exportar somente um tema.
 
 O gerador aguarda imagens e fontes, valida o canvas e salva os PNGs dentro de previews/ de cada tema. Cada tema recebe o mesmo conteúdo. É possível abrir os HTMLs diretamente no Chrome. Ao copiar o projeto, mantenha assets/, modelos/ e geracoes/ juntos.
 
