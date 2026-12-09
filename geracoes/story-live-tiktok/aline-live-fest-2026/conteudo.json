@@ -145,6 +145,16 @@
             "altura": 1164
           },
           {
+            "imagem": "gift-musico-do-fest.png",
+            "nome": [
+              "Músico",
+              "do FEST"
+            ],
+            "moedas": 1599,
+            "largura": 1280,
+            "altura": 1280
+          },
+          {
             "imagem": "gift-hora-do-show-fest.png",
             "nome": [
               "Hora do Show",

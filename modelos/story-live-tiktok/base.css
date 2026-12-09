@@ -466,3 +466,14 @@ ul, ol {
 .without-gifts .safe { justify-content: center; }
 .without-gifts .actions { margin-block: 35px; padding-block: 25px; }
 .without-gifts .end { margin-top: 35px; }
+
+/* Six FEST gifts share the available story width at mobile-safe size. */
+.s2:not(.signature) .gift-panel:not(.vault) .gift-art { height: 135px; }
+.s2:not(.signature) .gift-panel:not(.vault) .gift-name {
+  min-height: 45px;
+  font-size: 25px;
+}
+.s2:not(.signature) .gift-panel:not(.vault) .gift-price { font-size: 27px; }
+.s2:not(.signature) .gift-panel:not(.vault) .gift-price small { font-size: 16px; }
+.s2:not(.signature) .gift-panel:not(.vault) { padding-block: 12px; }
+.s2:not(.signature) .gift-panel:not(.vault) + .gift-panel { margin-top: 14px; }

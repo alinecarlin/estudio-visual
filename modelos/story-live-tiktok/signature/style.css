@@ -374,3 +374,10 @@ body:has(.signature) { background: #000; }
 .signature.s2 .end { margin-top: 14px; }
 .signature.without-gifts .actions { margin-block: 40px; }
 .signature.without-gifts .end { margin-top: 37px; }
+
+.signature .gift-panel:not(.vault) .gift-art { height: 105px; }
+.signature .gift-panel:not(.vault) .gift-name { min-height: 45px; font-size: 18px; }
+.signature .gift-panel:not(.vault) .gift-price { font-size: 23px; }
+.signature .gift-panel:not(.vault) .gift-price small { font-size: 16px; }
+.signature .gift-panel:not(.vault) { padding-block: 7px 10px; }
+.signature .gift-panel:not(.vault) + .gift-panel { margin-top: 14px; }

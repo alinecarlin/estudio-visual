@@ -129,7 +129,6 @@ def apresentacao(dados, tema, destino):
 def presente(dados, destino, moeda):
     coins = int(dados["moedas"])
     valor = f"{coins:,}".replace(",", ".")
-    unidade = "moeda" if coins == 1 else "moedas"
     ingles = dados.get("ingles")
     traducao = f'<em class="gift-translation" lang="en" translate="no">{escape(ingles)}</em>' if ingles else ""
     detalhe = ""
@@ -151,7 +150,7 @@ def presente(dados, destino, moeda):
         f'width="{largura}" height="{altura}" alt=""{formato}>'
         f'<figcaption><span class="gift-name">{linhas(dados["nome"])}</span>{traducao}'
         f'<span class="gift-price"><img src="{moeda}" width="126" height="128" alt="">'
-        f'<span>{valor} <small>{unidade}</small></span></span>{detalhe}</figcaption></figure>'
+        f'<span>{valor}</span></span>{detalhe}</figcaption></figure>'
     )
 
 
