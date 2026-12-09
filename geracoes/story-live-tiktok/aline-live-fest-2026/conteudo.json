@@ -18,7 +18,9 @@
     "categoria": "Liga dos Talentos · Música",
     "mensagem": {
       "destaque": "Vou competir cantando!",
-      "ocultar_em": ["signature"]
+      "ocultar_em": [
+        "signature"
+      ]
     },
     "imagem": {
       "arquivo": "aline-hero.png",
@@ -127,7 +129,7 @@
             "altura": 887
           },
           {
-            "imagem": "gift-energia-fest.png",
+            "imagem": "gift-energia-fest-v2.png",
             "nome": [
               "Energia",
               "do FEST"
